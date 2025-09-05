@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>RSA 암호화 프로젝트</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js"></script>
+    <style>
+        /* 간단한 스타일링 */
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        textarea { width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+        button { padding: 10px 15px; margin-right: 10px; cursor: pointer; }
+        .key-pair { background-color: #f0f0f0; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>동아리 RSA 암호화 프로젝트</h1>
+
+    <div class="key-pair">
+        <h3>1. RSA 키 쌍 생성</h3>
+        <p>먼저 키 쌍을 생성하세요. 공개키는 암호화에, 개인키는 복호화에 사용됩니다.</p>
+        <button onclick="generateKeys()">2048비트 키 생성</button>
+        <h4>공개키 (Public Key)</h4>
+        <textarea id="publicKey" rows="6" readonly placeholder="키 생성 버튼을 누르면 여기에 공개키가 나타납니다."></textarea>
+        <h4>개인키 (Private Key)</h4>
+        <textarea id="privateKey" rows="10" readonly placeholder="키 생성 버튼을 누르면 여기에 개인키가 나타납니다."></textarea>
+    </div>
+
+    <hr>
+
+    <h3>2. 메시지 암호화 (공개키 사용)</h3>
+    <p>암호화할 원문 메시지를 입력하고, '암호화' 버튼을 누르세요.</p>
+    <textarea id="plainText" rows="5" placeholder="여기에 암호화할 메시지를 입력하세요..."></textarea>
+    <button onclick="encryptMessage()">암호화 실행</button>
+
+    <hr>
+
+    <h3>3. 메시지 복호화 (개인키 사용)</h3>
+    <p>암호화된 메시지를 아래 칸에 넣고, '복호화' 버튼을 누르세요.</p>
+    <textarea id="encryptedText" rows="7" placeholder="암호화된 결과가 여기에 표시됩니다."></textarea>
+    <button onclick="decryptMessage()">복호화 실행</button>
+    
+    <h3>복호화 결과:</h3>
+    <p id="decryptedResult" style="color: blue; font-weight: bold;">-</p>
+
+    <script src="main.js"></script>
+</body>
+</html>
